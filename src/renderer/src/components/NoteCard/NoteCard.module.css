@@ -1,0 +1,219 @@
+/* ===== Compact list item ===== */
+.compact {
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: filter var(--transition-fast);
+  margin-bottom: 2px;
+}
+
+.compact:hover {
+  filter: brightness(0.97);
+}
+
+.compactInner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.compactPin {
+  color: var(--text-tertiary);
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.compactTitle {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.compactTime {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.compactPreview {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.5;
+}
+
+.compactTags {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.compactTag {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  opacity: 0.6;
+}
+
+/* ===== Expanded editor card ===== */
+.expanded {
+  position: relative;
+  border: var(--glass-border);
+  border-radius: var(--glass-radius);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Toolbar */
+.toolbarWrap {
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity var(--transition-normal),
+    transform var(--transition-normal);
+  z-index: 3;
+}
+
+.toolbarVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.1);
+  gap: 1px;
+}
+
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.toolBtn {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  opacity: 0.5;
+  transition: background var(--transition-fast), opacity var(--transition-fast);
+}
+
+.toolBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  opacity: 0.85;
+}
+
+.toolBtnActive {
+  opacity: 0.9;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.toolBtnDanger:hover {
+  color: #c44;
+  opacity: 1;
+}
+
+.toolDivider {
+  width: 1px;
+  height: 14px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 0 3px;
+}
+
+.colorPickerWrap {
+  position: relative;
+}
+
+.colorDropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  border: 0.5px solid rgba(0, 0, 0, 0.06);
+  z-index: 10;
+}
+
+/* Title */
+.titleWrap {
+  padding: 10px 14px 0;
+}
+
+.titleInput {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  background: none;
+  border: none;
+  outline: none;
+  letter-spacing: -0.02em;
+}
+
+.titleInput::placeholder {
+  color: rgba(0, 0, 0, 0.18);
+}
+
+/* Editor */
+.editorWrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 14px 10px;
+  font-size: 13px;
+  line-height: 1.65;
+  min-height: 0;
+}
+
+.editorWrap :global(.tiptap) {
+  outline: none;
+  min-height: 40px;
+}
+
+/* Tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 14px 8px;
+}
+
+.tag {
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+  opacity: 0.65;
+}

@@ -1,0 +1,140 @@
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-right: 0.5px solid rgba(255, 255, 255, 0.15);
+  overflow-y: auto;
+  padding-top: 4px;
+}
+
+.section {
+  padding: 2px 0;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 5px 12px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  letter-spacing: 0.04em;
+}
+
+.sectionHead:hover {
+  color: var(--text-secondary);
+}
+
+.addBtn {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.sectionHead:hover .addBtn {
+  opacity: 0.6;
+}
+
+.addBtn:hover {
+  opacity: 1 !important;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  padding: 1px 6px;
+}
+
+.itemRow {
+  display: flex;
+  align-items: center;
+}
+
+.itemRow .item {
+  flex: 1;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  transition: background var(--transition-fast);
+  width: 100%;
+  text-align: left;
+}
+
+.item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.active {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.count {
+  margin-left: auto;
+  font-size: 10px;
+  opacity: 0.35;
+  font-weight: 400;
+}
+
+.delBtn {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.itemRow:hover .delBtn {
+  opacity: 0.5;
+}
+
+.delBtn:hover {
+  opacity: 1 !important;
+  color: #c44;
+}
+
+.addInput {
+  padding: 3px 8px;
+}
+
+.addInput input {
+  width: 100%;
+  padding: 4px 7px;
+  font-size: 11.5px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  color: var(--text-primary);
+}
+
+.addInput input::placeholder {
+  color: var(--text-tertiary);
+}
