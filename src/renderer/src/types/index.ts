@@ -24,3 +24,29 @@ export interface StickyNote {
 }
 
 export type ViewMode = 'grid' | 'canvas'
+
+export interface DailyTask {
+  id: string
+  text: string
+  done: boolean
+  date: string
+}
+
+export type AppThemeId = 'glass' | 'clean' | 'sand' | 'dark' | 'lavender'
+
+export interface AppThemeVars {
+  id: AppThemeId
+  name: string
+  preview: string
+  bgApp: string
+  bgSurface: string
+  bgCardHover: string
+  textPrimary: string
+  textSecondary: string
+  textTertiary: string
+  glassBorder: string
+  glassBlur: string
+  scrollThumb: string
+  scrollThumbHover: string
+  sidebarBorder: string
+}

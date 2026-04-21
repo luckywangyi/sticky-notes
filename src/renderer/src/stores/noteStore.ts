@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { v4 as uuidv4 } from 'uuid'
-import { StickyNote, MorandiColor, ViewMode } from '../types'
+import { StickyNote, MorandiColor, ViewMode, DailyTask, AppThemeId } from '../types'
 import { morandiColorList } from '../styles/themes'
 
 interface NoteState {
@@ -32,6 +32,16 @@ interface NoteState {
   removeTagFromNote: (noteId: string, tag: string) => void
   deleteNotes: (ids: string[]) => void
   moveNotesToGroup: (ids: string[], group: string) => void
+
+  dailyTasks: DailyTask[]
+  setDailyTasks: (tasks: DailyTask[]) => void
+  addTask: (text: string) => void
+  toggleTask: (id: string) => void
+  deleteTask: (id: string) => void
+  editTask: (id: string, text: string) => void
+
+  appTheme: AppThemeId
+  setAppTheme: (theme: AppThemeId) => void
 }
 
 let colorIndex = 0
@@ -173,5 +183,39 @@ export const useNoteStore = create<NoteState>((set, get) => ({
         ids.includes(n.id) ? { ...n, group, updatedAt: Date.now() } : n
       )
     }))
-  }
+  },
+
+  dailyTasks: [],
+  setDailyTasks: (tasks) => set({ dailyTasks: tasks }),
+
+  addTask: (text) => {
+    const today = new Date().toISOString().slice(0, 10)
+    const task: DailyTask = { id: uuidv4(), text, done: false, date: today }
+    set((state) => ({ dailyTasks: [...state.dailyTasks, task] }))
+  },
+
+  toggleTask: (id) => {
+    set((state) => ({
+      dailyTasks: state.dailyTasks.map((t) =>
+        t.id === id ? { ...t, done: !t.done } : t
+      )
+    }))
+  },
+
+  deleteTask: (id) => {
+    set((state) => ({
+      dailyTasks: state.dailyTasks.filter((t) => t.id !== id)
+    }))
+  },
+
+  editTask: (id, text) => {
+    set((state) => ({
+      dailyTasks: state.dailyTasks.map((t) =>
+        t.id === id ? { ...t, text } : t
+      )
+    }))
+  },
+
+  appTheme: 'glass',
+  setAppTheme: (theme) => set({ appTheme: theme })
 }))

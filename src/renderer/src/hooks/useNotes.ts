@@ -1,12 +1,18 @@
 import { useEffect, useRef, useCallback } from 'react'
 import { useNoteStore } from '../stores/noteStore'
-import { StickyNote } from '../types'
+import { StickyNote, DailyTask, AppThemeId } from '../types'
+
+const fromRemote = { current: false }
 
 export function useNotePersistence() {
   const notes = useNoteStore((s) => s.notes)
   const groups = useNoteStore((s) => s.groups)
+  const dailyTasks = useNoteStore((s) => s.dailyTasks)
+  const appTheme = useNoteStore((s) => s.appTheme)
   const setNotes = useNoteStore((s) => s.setNotes)
   const setGroups = useNoteStore((s) => s.setGroups)
+  const setDailyTasks = useNoteStore((s) => s.setDailyTasks)
+  const setAppTheme = useNoteStore((s) => s.setAppTheme)
   const initialized = useRef(false)
 
   useEffect(() => {
@@ -14,25 +20,71 @@ export function useNotePersistence() {
       try {
         const savedNotes = (await window.api.store.get('notes')) as StickyNote[] | undefined
         const savedGroups = (await window.api.store.get('groups')) as string[] | undefined
+        const savedTasks = (await window.api.store.get('dailyTasks')) as DailyTask[] | undefined
+        const savedTheme = (await window.api.store.get('appTheme')) as AppThemeId | undefined
         if (savedNotes && Array.isArray(savedNotes)) setNotes(savedNotes)
         if (savedGroups && Array.isArray(savedGroups)) setGroups(savedGroups)
+        if (savedTasks && Array.isArray(savedTasks)) setDailyTasks(savedTasks)
+        if (savedTheme) setAppTheme(savedTheme)
       } catch {
         /* first launch, no data */
       }
       initialized.current = true
     }
     load()
-  }, [setNotes, setGroups])
+  }, [setNotes, setGroups, setDailyTasks, setAppTheme])
 
   useEffect(() => {
     if (!initialized.current) return
+    if (fromRemote.current) {
+      fromRemote.current = false
+      return
+    }
     window.api.store.set('notes', notes)
   }, [notes])
 
   useEffect(() => {
     if (!initialized.current) return
+    if (fromRemote.current) {
+      fromRemote.current = false
+      return
+    }
     window.api.store.set('groups', groups)
   }, [groups])
+
+  useEffect(() => {
+    if (!initialized.current) return
+    if (fromRemote.current) {
+      fromRemote.current = false
+      return
+    }
+    window.api.store.set('dailyTasks', dailyTasks)
+  }, [dailyTasks])
+
+  useEffect(() => {
+    if (!initialized.current) return
+    if (fromRemote.current) {
+      fromRemote.current = false
+      return
+    }
+    window.api.store.set('appTheme', appTheme)
+  }, [appTheme])
+
+  useEffect(() => {
+    const cleanup = window.api.store.onChanged((key, value) => {
+      fromRemote.current = true
+      if (key === 'notes' && Array.isArray(value)) {
+        setNotes(value as StickyNote[])
+      } else if (key === 'groups' && Array.isArray(value)) {
+        setGroups(value as string[])
+      } else if (key === 'dailyTasks' && Array.isArray(value)) {
+        setDailyTasks(value as DailyTask[])
+      } else if (key === 'appTheme' && typeof value === 'string') {
+        setAppTheme(value as AppThemeId)
+      }
+    })
+    return cleanup
+  }, [setNotes, setGroups, setDailyTasks, setAppTheme])
 }
 
 export function useFilteredNotes() {

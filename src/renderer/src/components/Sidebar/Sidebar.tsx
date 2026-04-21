@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
 import { FolderOpen, Plus, Trash2, Hash, ChevronDown, ChevronRight } from 'lucide-react'
 import { useNoteStore } from '../../stores/noteStore'
+import DailyTasks from '../DailyTasks/DailyTasks'
 import styles from './Sidebar.module.css'
 
 const ICON = { size: 13, strokeWidth: 1 }
 
-export default function Sidebar() {
+export default function Sidebar({ visible }: { visible: boolean }) {
   const groups = useNoteStore((s) => s.groups)
   const notes = useNoteStore((s) => s.notes)
   const activeGroup = useNoteStore((s) => s.activeGroup)
@@ -32,7 +33,9 @@ export default function Sidebar() {
   }
 
   return (
-    <aside className={styles.sidebar}>
+    <aside className={`${styles.sidebar} ${visible ? styles.open : styles.closed}`}>
+      <DailyTasks />
+      <div className={styles.scrollArea}>
       <div className={styles.section}>
         <button className={styles.sectionHead} onClick={() => setGroupsOpen(!groupsOpen)}>
           {groupsOpen ? <ChevronDown {...ICON} /> : <ChevronRight {...ICON} />}
@@ -120,6 +123,7 @@ export default function Sidebar() {
           )}
         </div>
       )}
+      </div>
     </aside>
   )
 }

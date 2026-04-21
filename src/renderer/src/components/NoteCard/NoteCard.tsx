@@ -1,8 +1,8 @@
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useCallback, useRef, useState, useEffect } from 'react'
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Placeholder from '@tiptap/extension-placeholder'
-import { Pin } from 'lucide-react'
+import { Pin, Trash2, Copy, Pin as PinIcon } from 'lucide-react'
 import Toolbar from './Toolbar'
 import { useNoteStore } from '../../stores/noteStore'
 import { StickyNote, MorandiColor } from '../../types'
@@ -69,38 +69,102 @@ export default function NoteCard({ note, expanded, onSelect }: NoteCardProps) {
     ? note.content.replace(/<[^>]*>/g, '').slice(0, 80)
     : ''
 
+  const [ctxMenu, setCtxMenu] = useState<{ x: number; y: number } | null>(null)
+
+  useEffect(() => {
+    if (!ctxMenu) return
+    const close = () => setCtxMenu(null)
+    window.addEventListener('click', close)
+    window.addEventListener('contextmenu', close)
+    return () => {
+      window.removeEventListener('click', close)
+      window.removeEventListener('contextmenu', close)
+    }
+  }, [ctxMenu])
+
+  const handleContextMenu = useCallback((e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setCtxMenu({ x: e.clientX, y: e.clientY })
+  }, [])
+
+  const handleDelete = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation()
+    deleteNote(note.id)
+  }, [note.id, deleteNote])
+
   if (!expanded) {
     return (
-      <div
-        className={styles.compact}
-        style={{ background: theme.bg.replace('0.75)', '0.18)') }}
-        onClick={onSelect}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-      >
-        <div className={styles.compactInner}>
-          {note.pinned && <Pin size={10} strokeWidth={1.5} className={styles.compactPin} />}
-          <div className={styles.compactTitle}>
-            {note.title || '无标题'}
+      <>
+        <div
+          className={styles.compact}
+          style={{ background: theme.bg.replace('0.75)', '0.18)') }}
+          onClick={onSelect}
+          onContextMenu={handleContextMenu}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+        >
+          <div className={styles.compactInner}>
+            {note.pinned && <Pin size={10} strokeWidth={1.5} className={styles.compactPin} />}
+            <div className={styles.compactTitle}>
+              {note.title || '无标题'}
+            </div>
+            <div className={styles.compactTime}>
+              {new Date(note.updatedAt).toLocaleString('zh-CN', {
+                month: 'numeric',
+                day: 'numeric'
+              })}
+            </div>
+            <button
+              className={`${styles.compactActionBtn} ${styles.compactActionDanger}`}
+              onClick={handleDelete}
+              title="删除"
+            >
+              <Trash2 size={13} strokeWidth={1.2} />
+            </button>
           </div>
-          <div className={styles.compactTime}>
-            {new Date(note.updatedAt).toLocaleString('zh-CN', {
-              month: 'numeric',
-              day: 'numeric'
-            })}
-          </div>
+          {preview && (
+            <div className={styles.compactPreview}>{preview}</div>
+          )}
+          {note.tags.length > 0 && (
+            <div className={styles.compactTags}>
+              {note.tags.map((t) => (
+                <span key={t} className={styles.compactTag}>#{t}</span>
+              ))}
+            </div>
+          )}
         </div>
-        {preview && (
-          <div className={styles.compactPreview}>{preview}</div>
-        )}
-        {note.tags.length > 0 && (
-          <div className={styles.compactTags}>
-            {note.tags.map((t) => (
-              <span key={t} className={styles.compactTag}>#{t}</span>
-            ))}
+        {ctxMenu && (
+          <div
+            className={styles.contextMenu}
+            style={{ left: ctxMenu.x, top: ctxMenu.y }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className={styles.contextMenuItem}
+              onClick={() => { togglePin(note.id); setCtxMenu(null) }}
+            >
+              <PinIcon size={13} strokeWidth={1} />
+              {note.pinned ? '取消置顶' : '置顶'}
+            </button>
+            <button
+              className={styles.contextMenuItem}
+              onClick={() => { duplicateNote(note.id); setCtxMenu(null) }}
+            >
+              <Copy size={13} strokeWidth={1} />
+              复制便签
+            </button>
+            <div className={styles.contextMenuDivider} />
+            <button
+              className={`${styles.contextMenuItem} ${styles.contextMenuDanger}`}
+              onClick={() => { deleteNote(note.id); setCtxMenu(null) }}
+            >
+              <Trash2 size={13} strokeWidth={1} />
+              删除
+            </button>
           </div>
         )}
-      </div>
+      </>
     )
   }
 

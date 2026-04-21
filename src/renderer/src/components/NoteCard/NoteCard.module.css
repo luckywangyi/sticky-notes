@@ -1,5 +1,6 @@
 /* ===== Compact list item ===== */
 .compact {
+  position: relative;
   padding: 10px 14px;
   border-radius: 8px;
   cursor: pointer;
@@ -9,6 +10,72 @@
 
 .compact:hover {
   filter: brightness(0.97);
+}
+
+.compactActionBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  opacity: 0;
+  transition: opacity var(--transition-fast), background var(--transition-fast);
+}
+
+.compact:hover .compactActionBtn {
+  opacity: 0.5;
+}
+
+.compactActionBtn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  opacity: 0.9 !important;
+}
+
+.compactActionDanger:hover {
+  color: #c44;
+  opacity: 1 !important;
+}
+
+/* ===== Context menu ===== */
+.contextMenu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 140px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+  border: 0.5px solid rgba(0, 0, 0, 0.06);
+}
+
+.contextMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  color: var(--text-primary);
+  transition: background var(--transition-fast);
+}
+
+.contextMenuItem:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.contextMenuDanger {
+  color: #c44;
+}
+
+.contextMenuDivider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.06);
+  margin: 3px 6px;
 }
 
 .compactInner {
@@ -38,6 +105,11 @@
   color: var(--text-tertiary);
   flex-shrink: 0;
   opacity: 0.6;
+  transition: opacity var(--transition-fast);
+}
+
+.compact:hover .compactTime {
+  opacity: 0;
 }
 
 .compactPreview {

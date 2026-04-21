@@ -1,17 +1,23 @@
 import React from 'react'
-import { Minus, X, Plus, Search, Menu } from 'lucide-react'
+import { Minus, X, Plus, Search, Menu, Settings as SettingsIcon } from 'lucide-react'
 import { useNoteStore } from '../../stores/noteStore'
 import styles from './TitleBar.module.css'
 
-export default function TitleBar() {
+interface TitleBarProps {
+  onOpenSettings?: () => void
+}
+
+export default function TitleBar({ onOpenSettings }: TitleBarProps) {
   const toggleSidebar = useNoteStore((s) => s.toggleSidebar)
   const addNote = useNoteStore((s) => s.addNote)
   const searchQuery = useNoteStore((s) => s.searchQuery)
   const setSearchQuery = useNoteStore((s) => s.setSearchQuery)
   const sidebarOpen = useNoteStore((s) => s.sidebarOpen)
 
-  const handleAddNote = () => {
+  const handleAddNote = async () => {
     const note = addNote()
+    const notes = useNoteStore.getState().notes
+    await window.api.store.set('notes', notes)
     window.api.note.openWindow(note.id)
   }
 
@@ -36,6 +42,9 @@ export default function TitleBar() {
       </div>
 
       <div className={styles.right}>
+        <button className={styles.iconBtn} onClick={onOpenSettings} title="设置">
+          <SettingsIcon size={13} strokeWidth={1} />
+        </button>
         <button className={styles.iconBtn} onClick={handleAddNote} title="新建">
           <Plus size={15} strokeWidth={1.2} />
         </button>
