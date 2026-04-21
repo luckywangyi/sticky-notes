@@ -10,6 +10,11 @@ declare global {
         minimize: () => Promise<void>
         maximize: () => Promise<void>
         close: () => Promise<void>
+        toggleAlwaysOnTop: () => Promise<boolean>
+        isAlwaysOnTop: () => Promise<boolean>
+      }
+      note: {
+        openWindow: (noteId: string) => Promise<void>
       }
     }
   }

@@ -9,7 +9,12 @@ const api = {
   window: {
     minimize: () => ipcRenderer.invoke('window:minimize'),
     maximize: () => ipcRenderer.invoke('window:maximize'),
-    close: () => ipcRenderer.invoke('window:close')
+    close: () => ipcRenderer.invoke('window:close'),
+    toggleAlwaysOnTop: () => ipcRenderer.invoke('window:toggle-always-on-top') as Promise<boolean>,
+    isAlwaysOnTop: () => ipcRenderer.invoke('window:is-always-on-top') as Promise<boolean>
+  },
+  note: {
+    openWindow: (noteId: string) => ipcRenderer.invoke('note:open-window', noteId)
   }
 }
 

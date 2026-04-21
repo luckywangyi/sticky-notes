@@ -10,6 +10,11 @@ export default function TitleBar() {
   const setSearchQuery = useNoteStore((s) => s.setSearchQuery)
   const sidebarOpen = useNoteStore((s) => s.sidebarOpen)
 
+  const handleAddNote = () => {
+    const note = addNote()
+    window.api.note.openWindow(note.id)
+  }
+
   return (
     <div className={styles.titlebar}>
       <div className={styles.left}>
@@ -31,7 +36,7 @@ export default function TitleBar() {
       </div>
 
       <div className={styles.right}>
-        <button className={styles.iconBtn} onClick={() => addNote()} title="新建">
+        <button className={styles.iconBtn} onClick={handleAddNote} title="新建">
           <Plus size={15} strokeWidth={1.2} />
         </button>
         <button
